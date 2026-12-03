@@ -13,7 +13,7 @@ public class Node {
     public Node prev;
 
     // A*
-    public int x, y, h, f;
+    public double x, y, h, f;
 
 
     public Node(String name){

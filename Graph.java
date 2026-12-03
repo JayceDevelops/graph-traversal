@@ -6,7 +6,7 @@ public class Graph {
     
     // All the nodes
     private LinkedList<Node> nodes;
-    private boolean DEBUG = true;
+    private boolean DEBUG = false;
 
     public Graph() {
         nodes = new LinkedList<>();
@@ -166,8 +166,8 @@ public class Graph {
                 }
 
                 int g = curr.distance + edge.weight;
-                int h = manhattanDistance(dest, end);
-                int f = g + h;
+                double h = manhattanDistance(dest, end);
+                double f = g + h;
 
                 if (DEBUG) print("\t\tg=" + g + ", h=" + h + ", f=" + f);
                 if (DEBUG) print("\t\tComparing " + dest + " f value of " + dest.f + " to new f of " + f);
@@ -216,7 +216,7 @@ public class Graph {
 
     private Node getNodeWithLowestF(LinkedList<Node> list){
         Node candidate = null;
-        int min = Integer.MAX_VALUE;
+        double min = Integer.MAX_VALUE;
 
         for (Node n : list){
             if (n.f < min){
@@ -229,9 +229,9 @@ public class Graph {
         return candidate;
     }
 
-    private int manhattanDistance(Node node, Node goal){
-        int dx = Math.abs(node.x - goal.x);
-        int dy = Math.abs(node.y - goal.y);
+    private double manhattanDistance(Node node, Node goal){
+        double dx = Math.abs(node.x - goal.x);
+        double dy = Math.abs(node.y - goal.y);
         
         return dx + dy;
     }
